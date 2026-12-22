@@ -1,0 +1,179 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>دفتر الديون</title>
+<meta name="theme-color" content="#1f2d47"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14231f;--mut:#667a74;--line:#dce5e2;--main:#173f35;--owe:#b3362d;--get:#137a52}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1917;--card:#182622;--ink:#e7f0ed;--mut:#93a8a1;--line:#2b3d38;--owe:#ff8a7e;--get:#5fd3a2}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;padding-bottom:24px}
+header{background:var(--main);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 20px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0}main{max-width:520px;margin:auto;padding:16px}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:11px}
+header select{color:#fff;background:var(--main)}
+form{display:grid;gap:8px;margin-bottom:18px}label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.p{background:var(--main);color:#fff;border:0;font-weight:700}
+.row{background:var(--card);border-bottom:1px solid var(--line);padding:12px;display:flex;justify-content:space-between;gap:10px}
+.row div{min-width:0;overflow-wrap:anywhere}small{display:block;color:var(--mut)}.row button{font-size:13px;padding:5px 10px;margin-top:6px}
+.sum{background:var(--card);border-radius:14px;padding:16px;margin-bottom:10px}.sum b{display:block;font-size:28px}
+.owe{color:var(--owe)}.get{color:var(--get)}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;padding:16px 4px;color:var(--mut)}nav button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--main)}
+header{border-radius:0 0 22px 22px}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.tile{display:flex;align-items:center;gap:16px;width:100%;margin-bottom:14px;padding:24px 18px;border:0;border-radius:22px;color:#fff;text-align:start;font-weight:700;box-shadow:0 10px 22px #0003;animation:in .5s backwards;transition:transform .15s}
+.tile:active{transform:scale(.96)}.tile i{font-size:38px;font-style:normal}.tile b{display:block;font-size:24px}
+.t0{background:linear-gradient(135deg,#d9534a,#8f241f)}.t1{background:linear-gradient(135deg,#22a46f,#0d5c3d);animation-delay:.1s}.t2{background:linear-gradient(135deg,#3b6fc4,#1d3b75);animation-delay:.2s}
+.sum,.row,#f{animation:in .35s backwards}.back{margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--bg:#f4f5fb;--card:#fff;--ink:#141a33;--mut:#697092;--line:#e2e5f1;--main:#1b2357;--owe:#c2365a;--get:#0b7f75}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1026;--card:#171d3d;--ink:#eceefb;--mut:#9aa2c8;--line:#2b3260;--owe:#ff85a2;--get:#4ed8c6}}
+header,.p{background:linear-gradient(120deg,#121845,#2c3588,#4a3f9f);background-size:200% 200%;animation:flow 8s ease infinite alternate}
+header{box-shadow:0 8px 24px #12184540;border-bottom:2px solid #e3b866}header select{background:#ffffff1f;border-color:#ffffff40}header option{color:#000;background:#fff}
+input,select{border-radius:14px}input:focus,select:focus{outline:2px solid #6a5fd0}
+.sum,.row{border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 18px #1b23570f}.row{margin-bottom:10px}
+.tile{position:relative;overflow:hidden}.tile i{animation:float 3s ease-in-out infinite}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff38,transparent 60%);transform:translateX(-100%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+.t0{background:linear-gradient(135deg,#d0486b,#7c1f4e)}.t1{background:linear-gradient(135deg,#14998a,#0a4f63)}.t2{background:linear-gradient(135deg,#4b55c4,#1b2357);box-shadow:0 10px 24px #1b235766,inset 0 0 0 1px #e3b866}
+#splash{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;background:#121845;animation:bye .4s 1.1s forwards}
+#splash img{width:110px;border-radius:28px;animation:pop .8s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes flow{to{background-position:100% 100%}}@keyframes float{50%{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes shine{55%,100%{transform:translateX(100%)}}@keyframes pop{from{transform:scale(.2) rotate(-25deg);opacity:0}}@keyframes bye{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}#splash{display:none}}
+:root{--bg:#eef5f4;--card:#fff;--ink:#0d2624;--mut:#587572;--line:#d5e6e3;--main:#0f766e;--owe:#c2413b;--get:#047857}
+@media(prefers-color-scheme:dark){:root{--bg:#071615;--card:#0f2523;--ink:#e6f4f1;--mut:#8fb0ab;--line:#1e3d3a;--owe:#ff8f85;--get:#4ade9f}}
+header,.p{background:linear-gradient(120deg,#042f2e,#0f766e,#115e59);background-size:200% 200%}
+#splash{background:#042f2e}
+.t0{background:linear-gradient(135deg,#e0624f,#8c2334)}.t1{background:linear-gradient(135deg,#10a37f,#065f46)}.t2{background:linear-gradient(135deg,#b98a2e,#6b4a12);box-shadow:0 10px 24px #6b4a1255,inset 0 0 0 1px #f4d58d}
+details.row{display:block}summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.who{flex:1;min-width:0;overflow-wrap:anywhere}.av{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-content:center;font-size:20px;font-weight:700;color:#fff}
+.av.owe{background:linear-gradient(135deg,#e0624f,#8c2334)}.av.get{background:linear-gradient(135deg,#10a37f,#065f46)}
+.item{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;animation:in .3s backwards}
+details a{display:inline-block;margin-top:10px;color:var(--ink)}
+.add{width:100%;padding:16px;margin-bottom:8px;border-radius:18px;font-size:18px;animation:in .4s backwards,flow 8s ease infinite alternate}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.acts button{margin:0}.more{border-color:var(--main);font-weight:700}
+:root{--bg:#f4f5f7;--card:#fff;--ink:#172033;--mut:#667085;--line:#e1e4ea;--main:#1f2d47;--owe:#9f3f3f;--get:#2f6b55;--gold:#b59455}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1420;--card:#171f2f;--ink:#e8ebf2;--mut:#98a2b8;--line:#2a344a;--owe:#e09a95;--get:#8cc4a9}}
+header,.p,#splash{background:#1f2d47;animation-name:none}#splash{animation:bye .4s 1.1s forwards}header{border-bottom-color:var(--gold);box-shadow:none}
+input:focus,select:focus{outline-color:var(--gold)}
+.tile,.t0,.t1,.t2{background:var(--card);color:var(--ink);border:1px solid var(--line);border-inline-start:4px solid var(--c);box-shadow:0 4px 14px #1720330f;border-radius:16px}
+.t0{--c:var(--owe)}.t1{--c:var(--get)}.t2{--c:var(--gold)}.tile::after{display:none}.tile i{animation:none;color:var(--c);display:flex}.tile b{font-size:22px}
+.av.owe,.av.get{background:#1f2d47;border:1px solid var(--gold)}
+#gate{position:fixed;inset:0;z-index:5;background:var(--bg);color:var(--ink);overflow:auto;padding:40px 20px}#gate[hidden],#bar[hidden],#bar [hidden],#panel[hidden]{display:none}#gate>*{display:block;width:100%;max-width:380px;margin:0 auto 12px}#bar,#panel{max-width:520px;margin:16px auto;padding:0 16px}#list button{display:block;width:100%;margin-top:8px}
+#gate[data-screen=start]>:not(h2,p,.v-start),#gate[data-screen=signup]>:not(h2,p,.v-signup),#gate[data-screen=login]>:not(h2,p,.v-login){display:none}
+@media(prefers-reduced-motion:no-preference){
+@keyframes up{from{opacity:0;translate:0 24px}}
+@keyframes pop{from{opacity:0;scale:.92}}
+#gate>*{animation:up .45s 1.1s cubic-bezier(.2,.8,.2,1) backwards}#gate.go>*{animation-delay:0s}
+#gate>:nth-child(n+4){animation-duration:.55s}#gate>:nth-child(n+7){animation-duration:.65s}#gate>:nth-child(n+9){animation-duration:.75s}
+button{transition:scale .15s,filter .2s,box-shadow .2s}button:active{scale:.95;filter:brightness(1.15)}
+input,select{transition:box-shadow .2s,border-color .2s}input:focus,select:focus{box-shadow:0 0 0 4px #b5945540}
+details[open]>:not(summary){animation:up .35s backwards}
+.sum,.row{animation:pop .4s backwards}.row:nth-of-type(2),.sum:nth-of-type(2){animation-delay:.07s}.row:nth-of-type(3),.sum:nth-of-type(3){animation-delay:.14s}
+}
+:where(button){position:relative;overflow:hidden}.rip{position:absolute;border-radius:50%;background:currentColor;opacity:0;pointer-events:none}
+#gate::before{content:"";display:block;width:96px;height:96px;background:url(icon-192.png) center/cover;border-radius:24px;box-shadow:0 14px 30px #1f2d4755}
+#gate>h2{text-align:center}
+@media(prefers-reduced-motion:no-preference){
+#gate{background:radial-gradient(circle at 20% 20%,#b5945540,transparent 45%),radial-gradient(circle at 80% 75%,#2f6b5540,transparent 45%),var(--bg);background-size:160% 160%;animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:100% 100%,0 0,0 0}}
+#gate::before{animation:land .8s 1.1s cubic-bezier(.3,1.6,.5,1) backwards,float 4s 1.9s ease-in-out infinite}#gate.go::before{animation:float 4s ease-in-out infinite}
+@keyframes land{from{opacity:0;scale:.4;rotate:-18deg}}@keyframes float{50%{translate:0 -9px}}
+.rip{animation:rip .6s ease-out}@keyframes rip{from{scale:0;opacity:.35}to{scale:1;opacity:0}}
+#gate .p,.add{background-image:linear-gradient(110deg,transparent 35%,#ffffff38 50%,transparent 65%);background-size:250% 100%}
+#gate .p{animation:up .45s 1.1s backwards,shine 3.5s 2s infinite}#gate.go .p{animation:up .45s backwards,shine 3.5s 1s infinite}
+@keyframes shine{from{background-position:150% 0}45%,to{background-position:-100% 0}}
+#m .tile{animation:tile .65s cubic-bezier(.25,1.3,.5,1) backwards}#m .t0{animation-delay:.12s}#m .t2{animation-delay:.24s}
+@keyframes tile{from{opacity:0;translate:0 40px;scale:.9}}
+#m .tile svg{stroke-dasharray:90;animation:ink 1.2s .35s ease backwards}@keyframes ink{from{stroke-dashoffset:90}}
+header{animation:drop .6s 1.1s cubic-bezier(.2,.8,.2,1) backwards}@keyframes drop{from{translate:0 -100%}}
+#splash img{animation:land .8s cubic-bezier(.3,1.6,.5,1)}
+}
+#gate input.bad{border:2px solid #d92d20;box-shadow:0 0 0 4px #d92d2030}#msg.err{color:#d92d20;font-weight:700}
+</style></head><body>
+<div id="splash"><img src="icon-192.png" alt=""></div><header><h1 id="h"></h1></header>
+<main id="m"></main>
+<div id="gate" dir="rtl" lang="ar" data-screen="start">
+<h2 id="gt">دفتر الديون</h2>
+<button type="button" class="p v-start" data-view="signup">إنشاء حساب جديد</button>
+<button type="button" class="v-start" data-view="login">تسجيل الدخول إلى حسابي</button>
+<input id="em" class="v-signup v-login" type="email" placeholder="الإيميل" autocomplete="email">
+<input id="pw" class="v-signup v-login" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+<button type="button" class="p v-signup" id="new">إنشاء الحساب</button>
+<button type="button" class="p v-login" id="in">دخول</button>
+<button type="button" class="v-login" id="forgot">نسيت كلمة المرور</button>
+<button type="button" class="v-signup v-login" data-view="start">رجوع</button>
+<p id="msg" role="status">يلزم اتصال بالإنترنت لأول دخول.</p></div>
+<script>document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view,g=document.getElementById('gate');g.classList.add('go');g.dataset.screen=v;document.getElementById('gt').textContent={start:'دفتر الديون',signup:'إنشاء حساب جديد',login:'تسجيل الدخول'}[v];document.getElementById('pw').autocomplete=v=='signup'?'new-password':'current-password';document.getElementById('pw').value='';document.getElementById('msg').textContent=''}))</script>
+<div id="bar" dir="rtl" hidden><button id="out">تسجيل الخروج</button> <button id="adm" hidden>إدارة الزبائن</button></div>
+<div id="panel" dir="rtl" hidden><input id="cust" type="email" placeholder="إيميل الزبون"><button id="add">تفعيل الزبون</button><div id="list"></div></div>
+<script>if(localStorage.ok)document.getElementById('gate').hidden=true</script>
+<script>
+const T={
+ar:['دفتر الديون','ديون عليّ','ديون لي','المجموع','اسم الشخص','المبلغ','على ماذا كان الدين؟','تاريخ الدين','إضافة الدين','لا توجد ديون بعد. أضف أول دين من الأعلى.','حذف','اضغط للتأكيد','المال الذي لديك الآن','العملة','مجموع ما عليك','مجموع ما لك عند الناس','الصافي (مالك + ما لك − ما عليك)','مرحباً بك، عرّفنا بنفسك','الاسم','اللقب','رقم الهاتف (اختياري)','المدينة (اختياري)','المهنة (اختياري)','حفظ والمتابعة','مرحباً','رجوع','معلوماتي','أموالي','قائمة الأشخاص','عدد الديون','آخر دين','إضافة دين جديد','دين آخر'],
+en:['Debt book','I owe','Owed to me','Totals','Person’s name','Amount','What was it for?','Date','Add debt','No debts yet. Add the first one above.','Delete','Tap to confirm','Money you have now','Currency','Total you owe','Total owed to you','Net (cash + owed to you − you owe)','Welcome, tell us about you','First name','Last name','Phone (optional)','City (optional)','Job (optional)','Save and continue','Hello','Back','My details','My money','People','Debts','Latest','Add new debt','Another debt'],
+fr:['Carnet de dettes','Je dois','On me doit','Totaux','Nom de la personne','Montant','Motif de la dette','Date','Ajouter','Aucune dette. Ajoutez la première ci-dessus.','Supprimer','Confirmer','Argent disponible','Devise','Total que je dois','Total qu’on me doit','Solde net (argent + créances − dettes)','Bienvenue, présentez-vous','Prénom','Nom','Téléphone (facultatif)','Ville (facultatif)','Métier (facultatif)','Enregistrer','Bonjour','Retour','Mes informations','Mon argent','Personnes','Dettes','Dernière','Nouvelle dette','Autre dette']};
+let S={lang:'ar',cur:'DZD',cash:0,owe:[],get:[],user:null},tab='home';
+try{Object.assign(S,JSON.parse(localStorage.debts||'{}'))}catch(e){}
+const device=()=>{const l=(navigator.language||'en').slice(0,2);return T[l]?l:'en'};
+if(!S.pick)S.lang=device();
+if(!/^[A-Z]{3}$/.test(S.cur))S.cur='DZD';
+const CODES=Intl.supportedValuesOf?Intl.supportedValuesOf('currency'):'DZD MAD TND EGP LYD MRU SAR AED QAR KWD BHD OMR JOD IQD SYP LBP YER SDG USD EUR GBP CHF CAD AUD NZD JPY CNY HKD SGD INR PKR BDT IDR MYR THB VND KRW PHP TRY IRR RUB UAH PLN CZK HUF RON SEK NOK DKK ISK BRL MXN ARS CLP COP PEN ZAR NGN KES GHS ETB XOF XAF'.split(' ');
+const save=()=>{S.ts=Date.now();try{localStorage.debts=JSON.stringify(S)}catch(e){alert(e)}window.cloudSave?.()};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=v=>new Intl.NumberFormat(S.lang+'-u-nu-latn',{style:'currency',currency:S.cur}).format(v);
+const curOptions=()=>{let n;try{n=new Intl.DisplayNames([S.lang],{type:'currency'})}catch(e){}return CODES.map(c=>`<option value="${c}" ${c==S.cur?'selected':''}>${c} — ${n?n.of(c):c}</option>`).join('')};
+const total=k=>S[k].reduce((a,d)=>a+d.a,0);
+let pre={};
+function people(t){const g=new Map();S[tab].forEach((x,i)=>{const k=x.n.trim().toLowerCase();if(!g.has(k))g.set(k,[]);g.get(k).push([x,i])});
+if(!g.size)return `<small>${t[9]}</small>`;
+return `<h3>${t[28]} (${g.size})</h3>`+[...g.values()].map(l=>{const n=l[0][0].n.trim(),ph=(l.find(e=>e[0].p)||[{}])[0].p,last=l.map(e=>e[0].d).sort().pop();
+return `<details class="row"><summary><span class="av ${tab}">${esc([...n][0]||'?')}</span><span class="who"><b>${esc(n)}</b><small>${t[29]}: ${l.length} | ${t[30]}: ${esc(last)}</small></span><b class="${tab}" dir="auto">${money(l.reduce((s,e)=>s+e[0].a,0))}</b></summary>`+(ph?`<a href="tel:${esc(ph.replace(/[^0-9+]/g,''))}">📞 <bdi dir="ltr">${esc(ph)}</bdi></a>`:'')+l.map(([x,i])=>`<div class="item"><div><b dir="auto">${money(x.a)}</b><small>${esc(x.w)}</small><small>${esc(x.d)}</small></div><span class="acts"><button class="more" data-more="${i}">＋ ${t[32]}</button><button data-del="${i}">${t[10]}</button></span></div>`).join('')+`</details>`}).join('')}
+function draw(){
+const t=T[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
+$('h').textContent=t[0];
+tab=location.hash.slice(1)||'home';
+const L={ar:['الإعدادات','اللغة'],en:['Settings','Language'],fr:['Paramètres','Langue']}[S.lang];
+const langBox=`<label>${L[1]}<select id="lang">${[['ar','العربية'],['en','English'],['fr','Français']].map(([v,n])=>`<option value="${v}" ${v==S.lang?'selected':''}>${n}</option>`).join('')}</select></label>`;
+const bindLang=()=>$('lang').onchange=e=>{S.lang=e.target.value;S.pick=true;save();draw()};
+if(S.user&&tab=='set'){
+$('m').innerHTML=`<button class="back" data-t="home">${t[25]}</button><h2>${L[0]}</h2><form onsubmit="return false">${langBox}<label>${t[13]}<select id="cur">${curOptions()}</select></label></form>`;
+bindLang();$('cur').onchange=e=>{S.cur=e.target.value;save()};
+return}
+if(!S.user||tab=='me'){const u=S.user||{};
+$('m').innerHTML=(S.user?`<button class="back" data-t="home">${t[25]}</button>`:'')+`<h2>${S.user?t[26]:t[17]}</h2><form id="u">`+(S.user?'':langBox)+['fn','ln','ph','ci','jb'].map((k,i)=>`<label>${t[18+i]}<input name="${k}" type="${k=='ph'?'tel':'text'}" value="${esc(u[k]||'')}" ${i<2?'required':''}></label>`).join('')+(S.user?'':`<label>${t[13]}<select name="cur">${curOptions()}</select></label>`)+`<button class="p">${t[23]}</button></form>`;
+$('u').onsubmit=e=>{e.preventDefault();const {cur,...u2}=Object.fromEntries(new FormData(e.target));if(cur)S.cur=cur;S.user=u2;save();location.hash='';draw()};
+if(!S.user)bindLang();
+return}
+if(tab=='home'){const v=[total('owe'),total('get'),S.cash];
+$('m').innerHTML=`<h2>${t[24]} ${esc(S.user.fn+' '+S.user.ln)}</h2>`+[1,0,2].map(i=>[[t[1],t[2],t[27]][i],i]).map(([l,i])=>`<button class="tile t${i}" data-t="${['owe','get','sum'][i]}"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${['M7 17L17 7M9 7h8v8','M17 7L7 17M15 17H7V9','M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2h12M16 14h1'][i]}"/></svg></i><span>${l}<b dir="auto">${money(v[i])}</b></span></button>`).join('')+`<button data-t="me">${t[26]}</button> <button data-t="set">⚙️ ${L[0]}</button>`;
+return}
+const card=(l,v,c='')=>`<div class="sum">${l}<b class="${c}" dir="auto">${money(v)}</b></div>`;
+if(tab=='sum'){
+const net=S.cash+total('get')-total('owe');
+$('m').innerHTML=`<form><label>${t[12]}<input id="cash" type="number" step="any" value="${S.cash}"></label></form>`+card(t[15],total('get'),'get')+card(t[14],total('owe'),'owe')+card(t[16],net,net<0?'owe':'get');
+$('m').insertAdjacentHTML('afterbegin',`<button class="back" data-t="home">${t[25]}</button>`);
+$('cash').onchange=e=>{S.cash=+e.target.value||0;save();draw()};
+return}
+const d=new Date(),today=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+if(tab=='owe'||tab=='get'){
+$('m').innerHTML=`<button class="back" data-t="home">${t[25]}</button><h2>${t[tab=='owe'?1:2]}</h2><button class="p add" data-t="add-${tab}">＋ ${t[31]}</button>`+people(t);
+return}
+const k=tab=='add-get'?'get':'owe';
+$('m').innerHTML=`<button class="back" data-back="1">${t[25]}</button><h2>${t[31]} — ${t[k=='owe'?1:2]}</h2>`+
+`<form id="f"><input name="n" value="${esc(pre.n||'')}" required placeholder="${t[4]}"><input name="a" type="number" min="0.01" step="any" required placeholder="${t[5]}"><input name="p" value="${esc(pre.p||'')}" type="tel" placeholder="${t[20]}"><input name="w" placeholder="${t[6]}"><label>${t[7]}<input name="d" type="date" required value="${today}"></label><button class="p">${t[8]}</button></form>`;
+$('f').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));v.a=+v.a;S[k].unshift(v);save();history.back()};
+}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.t)pre={};
+if(b.dataset.more){pre=S[tab][b.dataset.more];location.hash='add-'+tab}
+if(b.dataset.back)history.back();
+if(b.dataset.t)location.hash=b.dataset.t=='home'?'':b.dataset.t;
+if(b.dataset.del){if(b.dataset.sure){S[tab].splice(b.dataset.del,1);save();draw()}else{b.dataset.sure=1;b.textContent=T[S.lang][11]}}};
+window.onlanguagechange=()=>{if(!S.pick){S.lang=device();draw()}};
+const moving=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function count(){if(!moving())return;document.querySelectorAll('.tile b').forEach((el,i)=>{const v=[total('get'),total('owe'),S.cash][i],t0=performance.now();const step=now=>{const p=Math.min((now-t0)/900,1);el.innerHTML=money(v*(1-(1-p)**3));if(p<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+window.onhashchange=()=>{draw();count();if(moving())$('m').animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})};
+draw();count();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script><script>addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=b.getBoundingClientRect(),d=2*Math.max(r.width,r.height),x=document.createElement('span');x.className='rip';x.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(x);setTimeout(()=>x.remove(),600)})</script>
+<script type="module" src="cloud.js"></script></body></html>
