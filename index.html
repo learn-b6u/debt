@@ -1,0 +1,258 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>دفتر الديون</title>
+<meta name="theme-color" content="#1f2d47"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#172033;--mut:#667085;--line:#e4e7ee;--main:#1f2d47;--gold:#b59455;--owe:#a84444;--get:#2f7358;--sh:0 2px 8px #17203310;--ease:cubic-bezier(.22,.8,.24,1)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1420;--card:#172030;--ink:#e8ebf2;--mut:#98a2b8;--line:#29344a;--main:#34496f;--owe:#e59a94;--get:#8cc9aa}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;padding-bottom:32px}
+header{background:#1f2d47;color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold)}
+h1{font-size:20px;margin:0}h2{font-size:20px;margin:8px 0 16px}h3{font-size:14px;color:var(--mut);margin:20px 4px 8px}
+main,#bar,#panel{max-width:520px;margin:auto;padding:16px}small{display:block;color:var(--mut)}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;min-height:50px}
+button{cursor:pointer;font-weight:600}input:focus,select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px #b5945533}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+form{display:grid;gap:12px;margin-bottom:20px}label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.p,.add{background:var(--main);color:#fff;border-color:transparent}.add{width:100%;margin-bottom:12px}
+.back{margin-bottom:12px;min-height:40px;padding:6px 16px}
+.tile,.sum,.row{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.tile{display:flex;align-items:center;gap:16px;width:100%;padding:20px;margin-bottom:12px;text-align:start}
+.tile i{font-style:normal;display:grid;place-content:center;width:52px;height:52px;flex:none;border-radius:14px;color:var(--c);background:var(--bg)}
+.tile b{display:block;font-size:24px;color:var(--c)}.t0{--c:var(--owe)}.t1{--c:var(--get)}.t2{--c:var(--gold)}
+.sum{padding:16px;margin-bottom:12px}.sum b{display:block;font-size:26px}.owe{color:var(--owe)}.get{color:var(--get)}
+.row{padding:14px;margin-bottom:10px}summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.who{flex:1;min-width:0;overflow-wrap:anywhere}.av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-content:center;font-weight:700;color:#fff;background:#1f2d47;border:1px solid var(--gold)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.acts button{min-height:36px;padding:4px 12px;font-size:13px}details a{display:inline-block;margin-top:10px;color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.menu button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px;border-radius:18px;font-size:13px;box-shadow:var(--sh)}
+.menu button>*{pointer-events:none}.menu svg{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#splash{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;background:#1f2d47;color:#fff;animation:bye .4s 1.1s forwards}#splash img{width:104px;border-radius:26px}
+#gate{position:fixed;inset:0;z-index:5;overflow:auto;display:flex;flex-direction:column;padding:48px 24px 96px;background:var(--bg)}
+#gate>*{flex:none;width:100%;max-width:360px;margin:0 auto 12px}
+#gate::before{content:"";flex:none;width:84px;height:84px;margin:auto auto 16px;border-radius:22px;background:url(icon-192.png) center/cover;box-shadow:0 10px 24px #1f2d4733}
+#gate::after{content:"";margin-bottom:auto}#gate>h2{text-align:center;margin-bottom:24px}
+#gate #forgot,#gate [data-view=start]{background:none;border:0;min-height:40px;color:var(--mut)}
+#gate[hidden],#bar[hidden],#bar [hidden],#panel[hidden],#gate #ask[hidden],#gate #take[hidden],input[hidden],small[hidden]{display:none!important}
+#gate[data-screen=start]>:not(h2,p,.v-start),#gate[data-screen=signup]>:not(h2,p,.v-signup),#gate[data-screen=login]>:not(h2,p,.v-login),#gate[data-screen=verify]>:not(h2,p,.v-verify),#gate[data-screen=done]>:not(h2,p,.v-done),#gate[data-screen=start]>.side{display:none}
+#gate input.bad{border-color:#d92d20;box-shadow:0 0 0 3px #d92d2030}#gate #msg{text-align:center}#gate #msg:empty{display:none}
+#gate #msg.err,#gate #msg.ok{padding:14px;border-radius:14px;border:1px solid #f1b5b5;background:#fdeeee;color:#9b1c1c;font-weight:600}
+#gate #msg.ok{border-color:#a9dcc2;background:#e9f7ef;color:#0f6b3f}
+#gate>.side{position:fixed;inset-inline-end:0;bottom:calc(24px + env(safe-area-inset-bottom));width:auto;margin:0;min-height:44px;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;font-size:13px;border-inline-end:0;border-radius:0;border-start-start-radius:28px;border-end-start-radius:28px;box-shadow:var(--sh)}
+.side i{font-style:normal;display:grid;place-content:center;width:28px;height:28px;border-radius:50%;background:#1f2d47;color:#e8cf95;pointer-events:none}
+#help{width:min(88vw,360px);padding:24px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:22px;background:var(--card);color:var(--ink);text-align:center}
+#help::backdrop{background:#0b1222aa}#help a{display:block;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600}#help .say{color:var(--gold)}#help button{width:100%;margin-top:12px}
+#bar{display:flex;flex-direction:column;gap:10px}#out{color:var(--owe)}
+#addbox,#tools{display:flex;gap:8px;margin-bottom:8px}
+#panel input,#add{min-height:40px;height:40px;padding:6px 10px;border-radius:10px;font-size:14px;min-width:0}
+#cust,#cq{flex:1}#add{flex:none}#tools label{display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap}#cdays{width:60px;text-align:center}
+#cstats{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}
+#cstats button{display:grid;padding:4px 0;min-height:44px;font-size:11px;line-height:1.2;border-radius:10px}#cstats b{font-size:16px}
+#cstats button.on{background:var(--main);color:#fff;border-color:var(--gold)}
+#list{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+#list th,#list td{padding:10px;text-align:start;vertical-align:middle;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#list th{background:var(--bg);color:var(--mut);font-size:12px}#list th:last-child{width:112px;text-align:center}#list tr:last-child td{border-bottom:0}
+#list td:first-child{border-inline-start:4px solid var(--c)}#list td b,#list td small{display:block}#list small{font-size:11px;line-height:1.5}
+.wait{--c:#b86e00}.full{--c:#2f7358}.trial{--c:#2f66b3}.end{--c:#667085}.block{--c:#a84444}
+#list .badge{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;background:var(--c);color:#fff;font-weight:700}
+.links{display:flex;gap:6px;margin-top:6px}.links a{display:grid;place-content:center;width:34px;height:30px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.bx{display:grid;gap:6px}#list .bx>*{width:100%;height:34px;min-height:34px;padding:0 4px;border-radius:9px;font-size:12px}
+#list .bx button{color:#fff;border:0}.g{background:#2f7358}.u{background:#2f66b3}.o{background:#b86e00}.r{background:#a84444}.n{background:#667085}
+body.banned [data-help],body.banned #help,body:not([data-tab=set]) #bar,body:not([data-tab=set]) #panel{display:none!important}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes up{from{opacity:0;translate:0 12px}}
+button{transition:scale .2s var(--ease),box-shadow .25s,border-color .25s}button:active{scale:.97}
+#m>*,#gate>*,#help[open]{animation:up .45s var(--ease) backwards}
+#m>:nth-child(2),.menu button:nth-child(1){animation-delay:.05s}#m>:nth-child(3),.menu button:nth-child(2){animation-delay:.1s}#m>:nth-child(n+4),.menu button:nth-child(3){animation-delay:.15s}
+.menu button{animation:up .45s var(--ease) backwards}details[open]>:not(summary){animation:up .3s var(--ease)}
+}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
+@media(prefers-reduced-motion:no-preference){
+:root{interpolate-size:allow-keywords}
+main{view-transition-name:page}header{view-transition-name:top}
+html[data-nav=fwd]{--x:-32px}html[data-nav=back],html[dir=ltr][data-nav=fwd]{--x:32px}html[dir=ltr][data-nav=back]{--x:-32px}
+::view-transition-old(page){animation:vout .2s ease both}::view-transition-new(page){animation:vin .4s .06s var(--ease) both}
+@keyframes vout{to{opacity:0;translate:calc(var(--x,0px) * -.6) 0}}@keyframes vin{from{opacity:0;translate:var(--x,0px) 0}}
+#gate{transition:opacity .45s ease,display .45s allow-discrete}#gate[hidden]{opacity:0}
+#help{opacity:0;scale:.94;transition:opacity .25s,scale .35s var(--ease),display .35s allow-discrete,overlay .35s allow-discrete}
+#help[open]{opacity:1;scale:1;animation:none}@starting-style{#help[open]{opacity:0;scale:.94}}
+details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}details[open]::details-content{height:auto}
+}
+/* حركات الأزرار */
+button{position:relative;overflow:hidden;touch-action:manipulation}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+button{transition:translate .25s var(--ease),scale .18s var(--ease),box-shadow .25s,border-color .25s,background-color .25s,filter .25s}
+button:active:not(:disabled){scale:.96;transition-duration:.08s}
+.menu svg,.tile i{transition:scale .35s cubic-bezier(.34,1.56,.64,1),rotate .35s cubic-bezier(.34,1.56,.64,1)}
+.menu button:active svg,.tile:active i{scale:1.18;rotate:-6deg}
+@media(hover:hover){
+button:hover:not(:disabled){translate:0 -2px;border-color:var(--gold);box-shadow:0 8px 18px #17203322}
+.p:hover:not(:disabled){filter:brightness(1.12)}
+.menu button:hover svg,.tile:hover i{scale:1.1}
+.back:hover:not(:disabled){translate:2px 0}
+}
+}
+/* حركة متقدمة للشعار والواجهات */
+@media(prefers-reduced-motion:no-preference){
+#gate{background-image:radial-gradient(40% 30% at 50% 50%,#b5945533,transparent 70%),radial-gradient(45% 35% at 50% 50%,#4a6fb52e,transparent 70%);background-size:200% 200%;animation:aurora 12s ease-in-out infinite alternate}
+@keyframes aurora{from{background-position:0 0,100% 100%}to{background-position:100% 30%,0 60%}}
+#gate::before{width:108px;height:108px;border-radius:28px;background:linear-gradient(115deg,transparent 38%,#ffffff80 50%,transparent 62%) 160% 0/260% 100% no-repeat,url(icon-192.png) center/cover;
+animation:logo-in 1.1s .9s cubic-bezier(.34,1.56,.64,1) backwards,float 4s 2s ease-in-out infinite,glow 2.4s 2s ease-out infinite,shine 4s 2.2s ease-in-out infinite}
+@keyframes logo-in{from{opacity:0;scale:.2;rotate:-180deg;translate:0 -60px}}
+@keyframes float{50%{translate:0 -12px;rotate:3deg;scale:1.04}}
+@keyframes glow{0%{box-shadow:0 14px 30px #1f2d4740,0 0 0 0 #b5945599}80%,100%{box-shadow:0 14px 30px #1f2d4740,0 0 0 22px #b5945500}}
+@keyframes shine{0%{background-position:160% 0,center}45%,100%{background-position:-60% 0,center}}
+#splash img{animation:logo-in .8s cubic-bezier(.34,1.56,.64,1) backwards}
+#gate>:not(.side){animation:rise .7s var(--ease) backwards}
+@keyframes rise{from{opacity:0;translate:0 28px;scale:.95;filter:blur(6px)}}
+#m>*,.vt #m>*,#m form>*,.menu button{animation:rise .6s var(--ease) backwards}
+#m>.tile{animation:slide .75s cubic-bezier(.34,1.4,.64,1) backwards}
+@keyframes slide{from{opacity:0;translate:60px 0;scale:.92}}
+html[dir=ltr] #m>.tile{animation-name:slide-l}
+@keyframes slide-l{from{opacity:0;translate:-60px 0;scale:.92}}
+#m>:nth-child(2),#m form>:nth-child(2){animation-delay:.09s}#m>:nth-child(3),#m form>:nth-child(3){animation-delay:.18s}#m>:nth-child(4),#m form>:nth-child(4){animation-delay:.27s}#m>:nth-child(5),#m form>:nth-child(5){animation-delay:.36s}#m>:nth-child(n+6),#m form>:nth-child(n+6){animation-delay:.45s}
+.menu button:nth-child(1){animation-delay:.4s}.menu button:nth-child(2){animation-delay:.48s}.menu button:nth-child(3){animation-delay:.56s}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#b5945540 50%,transparent 65%);translate:-110% 0;animation:sweep 1.1s .6s ease-out}
+@keyframes sweep{to{translate:110% 0}}
+.tile i svg{animation:bob 3s 1s ease-in-out infinite}
+.tile.t1 i svg{animation-delay:1.3s}.tile.t2 i svg{animation-delay:1.6s}
+@keyframes bob{50%{translate:0 -4px}}
+.av,.menu svg{animation:pop .6s .35s cubic-bezier(.34,1.7,.64,1) backwards}
+@keyframes pop{from{scale:0;rotate:-60deg}}
+header{background:linear-gradient(110deg,#1f2d47 35%,#34496f 50%,#1f2d47 65%) 0 0/300% 100%;animation:flow 7s linear infinite}
+@keyframes flow{from{background-position:100% 0}to{background-position:0 0}}
+}
+</style></head><body>
+<div id="splash"><img src="icon-192.png" alt=""></div><header><h1 id="h"></h1></header>
+<div id="trial" dir="rtl" hidden style="text-align:center;padding:10px;font-weight:700;color:var(--gold)"></div><main id="m"></main>
+<div id="gate" dir="rtl" lang="ar" data-screen="start">
+<h2 id="gt">دفتر الديون</h2>
+<button type="button" class="p v-start" data-view="signup">إنشاء حساب جديد</button>
+<button type="button" class="v-start" data-view="login">تسجيل الدخول إلى حسابي</button>
+<input id="nm" class="v-signup" placeholder="الاسم واللقب" autocomplete="name"><input id="tel" class="v-signup" type="tel" placeholder="رقم الهاتف" autocomplete="tel">
+<input id="em" class="v-signup v-login" type="email" placeholder="الإيميل" autocomplete="email">
+<input id="pw" class="v-signup v-login" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+<p id="msg" role="alert">يلزم اتصال بالإنترنت لأول دخول.</p>
+<button type="button" class="p v-start v-signup v-login v-done" id="ask" data-help hidden>📞 اطلب الإذن: تواصل معنا</button>
+<button type="button" class="p v-verify v-done" id="chk">أكدت الرابط</button>
+<button type="button" class="v-verify" id="resend">إعادة إرسال الرابط</button>
+<button type="button" class="v-verify v-done" data-view="start">رجوع</button>
+<button type="button" class="v-done" id="take" hidden>تسجيل خروج الجهاز الآخر والدخول</button>
+<button type="button" class="p v-signup" id="new">إنشاء الحساب</button>
+<button type="button" class="p v-login" id="in">دخول</button>
+<button type="button" class="v-login" id="forgot">نسيت كلمة المرور</button>
+<button type="button" class="v-signup v-login" data-view="start">رجوع</button>
+<button type="button" class="side v-signup v-login v-verify v-done" data-help><i>؟</i>مساعدة</button></div>
+<script>document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view,g=document.getElementById('gate');g.classList.add('go');g.dataset.screen=v;document.getElementById('gt').textContent={start:'دفتر الديون',signup:'إنشاء حساب جديد',login:'تسجيل الدخول'}[v];document.getElementById('pw').autocomplete=v=='signup'?'new-password':'current-password';document.getElementById('pw').value='';document.getElementById('msg').textContent=''}))</script>
+<dialog id="help" dir="rtl" lang="ar"><h2>المساعدة والاستفسار</h2><p>لديك سؤال أو واجهتك مشكلة؟ تواصل معنا.</p>
+<a href="tel:0674363112">📞 اتصال: <bdi dir="ltr">0674 36 31 12</bdi></a><a href="https://wa.me/213674363112" target="_blank" rel="noopener">💬 مراسلة عبر واتساب</a>
+<p><b>طيبي بشار</b><br>مبرمج التطبيق</p><p class="say">«صُنع بإتقان، ليبقى حسابك واضحاً وحقك محفوظاً»</p><small>جميع الحقوق محفوظة © 2026</small>
+<form method="dialog"><button>إغلاق</button></form></dialog>
+<script>document.addEventListener('click',e=>{if(e.target.closest('[data-help]'))document.getElementById('help').showModal()})</script>
+<div id="bar" dir="rtl" hidden><button id="out">تسجيل الخروج</button> <button id="adm" hidden>إدارة الزبائن</button></div>
+<div id="panel" dir="rtl" hidden><div id="addbox"><input id="cust" type="email" placeholder="إيميل الزبون"><button id="add" class="p">تفعيل كامل</button></div><div id="cstats"></div><div id="tools"><input id="cq" type="search" placeholder="🔍 بحث"><label>أيام التجربة<input id="cdays" type="number" min="1" value="7"></label></div><table id="list"></table></div>
+<script>if(localStorage.ok&&!(Date.now()>+localStorage.until))document.getElementById('gate').hidden=true</script>
+<script>
+const T={
+ar:['دفتر الديون','ديون عليّ','ديون لي','المجموع','اسم الشخص','المبلغ','على ماذا كان الدين؟','تاريخ الدين','إضافة الدين','لا توجد ديون بعد. أضف أول دين من الأعلى.','حذف','اضغط للتأكيد','المال الذي لديك الآن','العملة','مجموع ما عليك','مجموع ما لك عند الناس','الصافي (مالك + ما لك − ما عليك)','مرحباً بك، عرّفنا بنفسك','الاسم','اللقب','رقم الهاتف (اختياري)','المدينة (اختياري)','المهنة (اختياري)','حفظ والمتابعة','مرحباً','رجوع','معلوماتي','أموالي','قائمة الأشخاص','عدد الديون','آخر دين','إضافة دين جديد','دين آخر'],
+en:['Debt book','I owe','Owed to me','Totals','Person’s name','Amount','What was it for?','Date','Add debt','No debts yet. Add the first one above.','Delete','Tap to confirm','Money you have now','Currency','Total you owe','Total owed to you','Net (cash + owed to you − you owe)','Welcome, tell us about you','First name','Last name','Phone (optional)','City (optional)','Job (optional)','Save and continue','Hello','Back','My details','My money','People','Debts','Latest','Add new debt','Another debt'],
+fr:['Carnet de dettes','Je dois','On me doit','Totaux','Nom de la personne','Montant','Motif de la dette','Date','Ajouter','Aucune dette. Ajoutez la première ci-dessus.','Supprimer','Confirmer','Argent disponible','Devise','Total que je dois','Total qu’on me doit','Solde net (argent + créances − dettes)','Bienvenue, présentez-vous','Prénom','Nom','Téléphone (facultatif)','Ville (facultatif)','Métier (facultatif)','Enregistrer','Bonjour','Retour','Mes informations','Mon argent','Personnes','Dettes','Dernière','Nouvelle dette','Autre dette']};
+let S={lang:'ar',cur:'DZD',cash:0,owe:[],get:[],user:null},tab='home';
+try{Object.assign(S,JSON.parse(localStorage.debts||'{}'))}catch(e){}
+const device=()=>{const l=(navigator.language||'en').slice(0,2);return T[l]?l:'en'};
+if(!S.pick)S.lang=device();
+if(!/^[A-Z]{3}$/.test(S.cur))S.cur='DZD';
+const CODES=Intl.supportedValuesOf?Intl.supportedValuesOf('currency'):'DZD MAD TND EGP LYD MRU SAR AED QAR KWD BHD OMR JOD IQD SYP LBP YER SDG USD EUR GBP CHF CAD AUD NZD JPY CNY HKD SGD INR PKR BDT IDR MYR THB VND KRW PHP TRY IRR RUB UAH PLN CZK HUF RON SEK NOK DKK ISK BRL MXN ARS CLP COP PEN ZAR NGN KES GHS ETB XOF XAF'.split(' ');
+const save=()=>{S.ts=Date.now();try{localStorage.debts=JSON.stringify(S)}catch(e){alert(e)}window.cloudSave?.()};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=v=>new Intl.NumberFormat(S.lang+'-u-nu-latn',{style:'currency',currency:S.cur}).format(v);
+const curOptions=()=>{let n;try{n=new Intl.DisplayNames([S.lang],{type:'currency'})}catch(e){}return CODES.map(c=>`<option value="${c}" ${c==S.cur?'selected':''}>${c} — ${n?n.of(c):c}</option>`).join('')};
+const total=k=>S[k].reduce((a,d)=>a+d.a,0);
+let pre={};
+function people(t){const g=new Map();S[tab].forEach((x,i)=>{const k=x.n.trim().toLowerCase();if(!g.has(k))g.set(k,[]);g.get(k).push([x,i])});
+if(!g.size)return `<small>${t[9]}</small>`;
+return `<h3>${t[28]} (${g.size})</h3>`+[...g.values()].map(l=>{const n=l[0][0].n.trim(),ph=(l.find(e=>e[0].p)||[{}])[0].p,last=l.map(e=>e[0].d).sort().pop();
+return `<details class="row"><summary><span class="av ${tab}">${esc([...n][0]||'?')}</span><span class="who"><b>${esc(n)}</b><small>${t[29]}: ${l.length} | ${t[30]}: ${esc(last)}</small></span><b class="${tab}" dir="auto">${money(l.reduce((s,e)=>s+e[0].a,0))}</b></summary>`+(ph?`<a href="tel:${esc(ph.replace(/[^0-9+]/g,''))}">📞 <bdi dir="ltr">${esc(ph)}</bdi></a>`:'')+l.map(([x,i])=>`<div class="item"><div><b dir="auto">${money(x.a)}</b><small>${esc(x.w)}</small><small>${esc(x.d)}</small>${x.at?`<small>⏱ <bdi dir="ltr">${new Date(x.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</bdi></small>`:''}</div><span class="acts"><button class="more" data-more="${i}">＋ ${t[32]}</button><button data-del="${i}">${t[10]}</button></span></div>`).join('')+`</details>`}).join('')}
+function draw(){
+const t=T[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
+$('h').textContent=t[0];
+tab=location.hash.slice(1)||'home';document.body.dataset.tab=tab;
+const L={ar:['الإعدادات','اللغة'],en:['Settings','Language'],fr:['Paramètres','Langue']}[S.lang];
+const langBox=`<label>${L[1]}<select id="lang">${[['ar','العربية'],['en','English'],['fr','Français']].map(([v,n])=>`<option value="${v}" ${v==S.lang?'selected':''}>${n}</option>`).join('')}</select></label>`;
+const bindLang=()=>$('lang').onchange=e=>{S.lang=e.target.value;S.pick=true;save();draw()};
+if(S.user&&tab=='set'){
+$('m').innerHTML=`<button class="back" data-t="home">${t[25]}</button><h2>${L[0]}</h2><form onsubmit="return false">${langBox}<label>${t[13]}<select id="cur">${curOptions()}</select></label></form>`;
+bindLang();$('cur').onchange=e=>{S.cur=e.target.value;save()};
+return}
+if(!S.user||tab=='me'){const u=S.user||{};
+$('m').innerHTML=(S.user?`<button class="back" data-t="home">${t[25]}</button>`:'')+`<h2>${S.user?t[26]:t[17]}</h2><form id="u">`+(S.user?'':langBox)+['fn','ln','ph','ci','jb'].map((k,i)=>`<label>${t[18+i]}<input name="${k}" type="${k=='ph'?'tel':'text'}" value="${esc(u[k]||'')}" ${i<2?'required':''}></label>`).join('')+(S.user?'':`<label>${t[13]}<select name="cur">${curOptions()}</select></label>`)+`<button class="p">${t[23]}</button></form>`;
+$('u').onsubmit=e=>{e.preventDefault();const {cur,...u2}=Object.fromEntries(new FormData(e.target));if(cur)S.cur=cur;S.user=u2;save();location.hash='';draw()};
+if(!S.user)bindLang();
+return}
+if(tab=='home'){const v=[total('owe'),total('get'),S.cash];
+$('m').innerHTML=`<h2>${t[24]} ${esc(S.user.fn+' '+S.user.ln)}</h2>`+[1,0,2].map(i=>[[t[1],t[2],t[27]][i],i]).map(([l,i])=>`<button class="tile t${i}" data-t="${['owe','get','sum'][i]}"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${['M7 17L17 7M9 7h8v8','M17 7L7 17M15 17H7V9','M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2h12M16 14h1'][i]}"/></svg></i><span>${l}<b dir="auto">${money(v[i])}</b></span></button>`).join('')+`<nav class="menu"><button data-t="me"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-6 8-6s7 2 8 6"/></svg><span>${t[26]}</span></button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><span>${L[0]}</span></button><button data-help><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17.5v.1M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg><span>${{ar:'المساعدة',en:'Help',fr:'Aide'}[S.lang]}</span></button></nav>`;
+return}
+const card=(l,v,c='')=>`<div class="sum">${l}<b class="${c}" dir="auto">${money(v)}</b></div>`;
+if(tab=='sum'){
+const net=S.cash+total('get')-total('owe');
+$('m').innerHTML=`<form><label>${t[12]}<input id="cash" type="number" step="any" value="${S.cash}"></label></form>`+card(t[15],total('get'),'get')+card(t[14],total('owe'),'owe')+card(t[16],net,net<0?'owe':'get');
+$('m').insertAdjacentHTML('afterbegin',`<button class="back" data-t="home">${t[25]}</button>`);
+$('cash').onchange=e=>{S.cash=+e.target.value||0;save();draw()};
+return}
+const d=new Date(),today=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+if(tab=='owe'||tab=='get'){
+$('m').innerHTML=`<button class="back" data-t="home">${t[25]}</button><h2>${t[tab=='owe'?1:2]}</h2><button class="p add" data-t="add-${tab}">＋ ${t[31]}</button>`+people(t);
+return}
+const k=tab=='add-get'?'get':'owe';
+$('m').innerHTML=`<button class="back" data-back="1">${t[25]}</button><h2>${t[31]} — ${t[k=='owe'?1:2]}</h2>`+
+`<form id="f"><input name="n" value="${esc(pre.n||'')}" required placeholder="${t[4]}"><input name="a" type="number" min="0.01" step="any" required placeholder="${t[5]}"><input name="p" value="${esc(pre.p||'')}" type="tel" placeholder="${t[20]}"><input name="w" placeholder="${t[6]}"><label>${t[7]}<input name="d" type="date" required value="${today}"></label><button class="p">${t[8]}</button></form>`;
+{const f=$('f').elements,all=[...S.owe,...S.get],key=x=>x.trim().toLowerCase();
+const note=document.createElement('small'),list=document.createElement('datalist');let auto=false;
+list.id='names';[...new Set(all.map(x=>x.n.trim()))].forEach(n=>list.append(new Option(n,n)));
+f.n.setAttribute('list','names');f.p.after(note,list);
+const check=()=>{const hit=all.find(x=>x.p&&key(x.n)===key(f.n.value));
+if(hit){f.p.value=hit.p;auto=true}else if(auto){f.p.value='';auto=false}
+f.p.hidden=!!hit;note.hidden=!hit;if(hit)note.textContent='📞 '+hit.p+' ✎'};
+note.onclick=()=>{f.p.hidden=false;note.hidden=true;auto=false;f.p.focus()};
+f.n.addEventListener('input',check);check();}
+$('f').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));v.a=+v.a;v.at=Date.now();S[k].unshift(v);save();history.back()};
+}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.t)pre={};
+if(b.dataset.more){pre=S[tab][b.dataset.more];location.hash='add-'+tab}
+if(b.dataset.back)history.back();
+if(b.dataset.t)location.hash=b.dataset.t=='home'?'':b.dataset.t;
+if(b.dataset.del){if(b.dataset.sure){S[tab].splice(b.dataset.del,1);save();draw()}else{b.dataset.sure=1;b.textContent=T[S.lang][11]}}};
+window.onlanguagechange=()=>{if(!S.pick){S.lang=device();draw()}};
+const moving=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function count(){if(!moving())return;document.querySelectorAll('.tile b').forEach((el,i)=>{const v=[total('get'),total('owe'),S.cash][i],t0=performance.now();const step=now=>{const p=Math.min((now-t0)/900,1);el.innerHTML=money(v*(1-(1-p)**3));if(p<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+window.onhashchange=()=>{draw();count();if(moving())$('m').animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})};
+draw();count();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script><script>{const go=()=>{draw();count()};
+if(document.startViewTransition)document.documentElement.classList.add('vt');
+window.onhashchange=()=>{const h=location.hash.slice(1);document.documentElement.dataset.nav=!h||h=='home'?'back':'fwd';
+if(document.startViewTransition&&moving())document.startViewTransition(go);else go()}}</script>
+<script>
+// تموّج من مكان اللمس، لكل الأزرار حتى المُنشأة لاحقاً
+addEventListener('pointerdown',e=>{
+  const b=e.target.closest('button');
+  if(!b||b.disabled||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const d=2*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y));
+  const w=document.createElement('span');w.className='rip';
+  w.style.cssText=`width:${d}px;height:${d}px;left:${x-d/2}px;top:${y-d/2}px`;
+  b.append(w);
+  w.animate([{transform:'scale(0)',opacity:.22},{transform:'scale(1)',opacity:0}],{duration:550,easing:'cubic-bezier(.22,.8,.24,1)'}).onfinish=()=>w.remove();
+},{passive:true});
+</script>
+<script>
+// تتابع عناصر واجهة الدخول ودوران الشعار عند تغيير الواجهة
+{const g=document.getElementById('gate'),still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const order=()=>{let i=0;for(const c of g.children)if(c.offsetParent&&!c.classList.contains('side'))c.style.animationDelay=(i++*.08)+'s'};
+order();
+new MutationObserver(()=>{order();if(!still())g.animate([{transform:'perspective(500px) rotateY(0)'},{transform:'perspective(500px) rotateY(360deg)'}],{duration:900,easing:'cubic-bezier(.22,.8,.24,1)',pseudoElement:'::before'})}).observe(g,{attributeFilter:['data-screen']})}
+</script>
+<script type="module" src="cloud.js"></script></body></html>
